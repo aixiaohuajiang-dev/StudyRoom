@@ -5,39 +5,40 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow" />
-    <meta name="keywords" content="自习室, Vocabulary, Grammar, Study, English, ESL, TESOL, IELTS, TMD Studios, Almin Piric">
-    <meta name="description" content="Boost your vocabulary with fun and interactive grammar games! Perfect for students and language learners.">
-    <meta property="og:image" content="https://tmdstudios.files.wordpress.com/2023/03/studybg.png" />
-    <meta property="og:title" content="自习室">
-    <meta property="og:description" content="Boost your vocabulary with fun and interactive grammar games! Perfect for students and language learners.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://studyroom.up.railway.app/">
-    <meta name="twitter:title" content="自习室">
-    <meta name="twitter:description" content="Boost your vocabulary with fun and interactive grammar games! Perfect for students and language learners.">
-    <meta name="twitter:image" content="https://tmdstudios.files.wordpress.com/2023/03/studybg.png">
-    <meta name="twitter:card" value="summary">
-    <link rel="canonical" href="https://studyroom.up.railway.app/">
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="shortcut icon" href="media/favicon.ico?" type="image/x-icon" />
-    <title>自习室 - Fun & Interactive Vocabulary Games for Students</title>
+    <meta name="keywords" content="自习室,英语单词,语法,学习,雅思,中考,高考,英语练习">
+<meta name="description" content="英语单词与语法趣味练习，适合国内学生学习使用。">
+<meta property="og:image" content="media/studyBg.png" />
+<meta property="og:title" content="自习室">
+<meta property="og:description" content="英语单词与语法趣味练习，适合国内学生学习使用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="">
+<meta name="twitter:title" content="自习室">
+<meta name="twitter:description" content="英语单词与语法趣味练习，适合国内学生学习使用。">
+<meta name="twitter:image" content="media/studyBg.png">
+<meta name="twitter:card" value="summary">
+<link rel="canonical" href="">
+<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="shortcut icon" href="media/favicon.ico?" type="image/x-icon" />
+<title>自习室 - 英语单词语法练习</title>
 </head>
 <body>
 
-    <div id="welcome"><img src="media/studyBg.png" alt="自习室 Logo"/></div>
+    <div id="welcome">< img src="media/studyBg.png" alt="自习室 Logo"/></div>
 
     <div id="menu">
         <h3 id="openMenu" onclick="showOptions()">开始进入</h3>
         <div id="options">
-            <div id="option1" class="option"><p onclick="activitySelect(1)">填空练习</p></div>
-            <div id="option2" class="option"><p onclick="activitySelect(2)">规则与不规则动词</p></div>
-            <div id="option3" class="option"><p onclick="activitySelect(3)">动词的词形变化</p></div>
-            <div id="option4" class="option"><p onclick="activitySelect(4)">单词字母重组</p></div>
+            <div id="option1" class="option"><p onclick="activitySelect(1)">填空练习</p ></div>
+            <div id="option2" class="option"><p onclick="activitySelect(2)">规则与不规则动词</p ></div>
+            <div id="option3" class="option"><p onclick="activitySelect(3)">动词的词形变化</p ></div>
+            <div id="option4" class="option"><p onclick="activitySelect(4)">单词字母重组</p ></div>
+            <div id="option5" class="option"><p onclick="openEssay()">作文练习</p ></div>
         </div>
     </div>
 
     <div id="activity">
         <div id="timer"></div>
-        <div id="penalty" class="penalty">No Penalty</div>
+        <div id="penalty" class="penalty">无扣分</div>
         <div id="wordsRemaining"></div>
         <div id="wordBank">
             <div id="wordRow"></div>
@@ -47,11 +48,11 @@
 
     <div id="leaderboard"></div>
 
-   Malum</a></p>
+    <!-- 删掉了 Malum 广告那一行 -->
 
-    <div id="info" onclick="showInfo()"><p>i</p></div>
+    <div id="info" onclick="showInfo()"><p>i</p ></div>
 
-    <div id="overlay"><p>Loading...</p></div>
+    <div id="overlay"><p>加载中...</p ></div>
 
     <div id="correct"></div>
 
@@ -62,11 +63,21 @@
     <div id="recapBox" onclick="nextMistake()"></div>
 
     <div id="mistakeForm">
-        <p>Report a mistake</p>
-        <input id="mistakeWord" type="text" placeholder="Word"/>
-        <textarea id="mistakeIssue" type="text" placeholder="Issue" rows="4"></textarea>
-        <input id="mistakeAuthor" type="text" placeholder="Your Name (Optional)"/>
-        <button onclick="submitMistake()">Submit</button>
+        <p>提交错误反馈</p >
+        <input id="mistakeWord" type="text" placeholder="单词">
+        <textarea id="mistakeIssue" type="text" placeholder="问题描述" rows="4"></textarea>
+        <input id="mistakeAuthor" type="text" placeholder="姓名（选填）">
+        <button onclick="submitMistake()">提交</button>
+    </div>
+
+    <!-- 作文弹窗，后面你再写 openEssay 和 AI 批改逻辑 -->
+    <div id="essayBox" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;padding:20px;z-index:999;width:80%;max-width:600px;">
+        <h3>作文练习</h3>
+        <textarea id="essayInput" rows="8" style="width:100%;" placeholder="在这里写你的英语作文..."></textarea>
+        <br>
+        <button onclick="checkEssay()">AI批改</button>
+        <button onclick="closeEssay()">关闭</button>
+        <div id="essayResult"></div>
     </div>
 
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -75,15 +86,25 @@
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "url": "https://studyroom.up.railway.app/",
-          "name": "Study Room",
-          "description": "Boost your vocabulary with fun and interactive grammar games! Perfect for students and language learners.",
-          "logo": "https://tmdstudios.files.wordpress.com/2023/03/studybg.png",
-          "sameAs": [
-            "https://www.linkedin.com/in/alminpiric/",
-            "https://github.com/TMDStudios"
-          ]
+          "url": "",
+          "name": "自习室",
+          "description": "英语单词与语法趣味练习，适合国内学生学习使用。",
+          "logo": "media/studyBg.png"
         }
     </script>
+
+<script>
+function openEssay(){
+    document.getElementById("essayBox").style.display="block";
+}
+function closeEssay(){
+    document.getElementById("essayBox").style.display="none";
+}
+function checkEssay(){
+    // 这里以后再接免费AI接口，现在先占位
+    document.getElementById("essayResult").innerText = "批改功能待接入";
+}
+</script>
+
 </body>
 </html>
